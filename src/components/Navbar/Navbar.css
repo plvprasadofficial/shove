@@ -1,0 +1,14 @@
+.site-nav { position: sticky; z-index: 20; top: 0; background: rgba(247,245,242,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(23,22,21,.08); }
+.nav-inner { display: flex; height: 84px; align-items: center; justify-content: space-between; gap: 26px; }
+.brand { display: block; width: 64px; height: 64px; flex: none; overflow: hidden; }
+.brand img { width: 100%; height: 100%; object-fit: cover; }
+.nav-links { display: flex; align-items: center; gap: clamp(14px,2.3vw,34px); }
+.nav-links > a { position: relative; padding: 10px 0; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
+.nav-links > a:not(.nav-mobile-cta)::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--red); content: ''; transform: scaleX(0); transform-origin: left; transition: transform .2s; }
+.nav-links > a:hover::after,.nav-links > a.active::after { transform: scaleX(1); }
+.nav-links > a.active { color: var(--red); }
+.nav-cta { display: inline-flex; align-items: center; gap: 16px; padding: 14px 18px; border-radius: 2px; background: var(--red); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: .12em; transition: background .2s; }
+.nav-cta:hover { background: var(--deep-red); }
+.nav-cta span { font-size: 16px; }
+.nav-mobile-cta,.menu-toggle { display: none; }
+@media(max-width:950px) { .nav-inner { height: 72px; } .brand { width: 56px; height: 56px; } .nav-cta { display: none; } .menu-toggle { display: flex; width: 44px; height: 44px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line); background: transparent; cursor: pointer; } .menu-toggle i { width: 18px; height: 1px; background: var(--ink); transition: transform .2s; } .menu-toggle.active i:first-child { transform: translateY(3.5px) rotate(45deg); } .menu-toggle.active i:last-child { transform: translateY(-3.5px) rotate(-45deg); } .nav-links { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 12px 24px 24px; border-bottom: 1px solid var(--line); background: var(--paper); } .nav-links.nav-open { display: flex; flex-direction: column; } .nav-links > a { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 12px; } .nav-links > a::after { display: none; } .nav-links .nav-mobile-cta { display: block; margin-top: 15px; padding: 16px; border: 0; background: var(--red); color: #fff; text-align: center; } }

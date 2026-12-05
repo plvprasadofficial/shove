@@ -1,0 +1,26 @@
+.video-card { display: block; min-width: 0; }
+.video-art { position: relative; display: grid; min-height: 410px; aspect-ratio: 4 / 5; overflow: hidden; place-items: center; isolation: isolate; }
+.video-card-wide .video-art { aspect-ratio: 1.28 / 1; }
+.video-art::before,.video-art::after { position: absolute; z-index: -1; content: ''; }
+.video-art::before { inset: 8% 10%; border: 1px solid rgba(255,255,255,.48); border-radius: 48% 48% 4px 4px; transform: rotate(-8deg); transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.video-art::after { right: -20%; bottom: -24%; width: 90%; height: 60%; border: 1px solid rgba(255,255,255,.42); border-radius: 50%; transform: rotate(-25deg); }
+.video-card:hover .video-art::before { transform: rotate(0) scale(1.05); }
+.art-coral { color: #fff5eb; background: linear-gradient(145deg,#e54c38,#b90d1f 72%); }
+.art-lilac { color: #fff; background: linear-gradient(145deg,#8d6c9f,#322a42); }
+.art-gold { color: #251d15; background: linear-gradient(140deg,#f0b862,#d97a3b); }
+.art-night { color: #fff; background: radial-gradient(ellipse at 50% 55%,#713737,#211c24 68%); }
+.art-mint { color: #263f36; background: linear-gradient(145deg,#a6c1a8,#e0d9bd); }
+.art-blue { color: #f4f4ea; background: linear-gradient(145deg,#6686a0,#183043); }
+.art-sun { position: absolute; top: 19%; right: 18%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: currentColor; opacity: .2; filter: blur(1px); }
+.art-orbit { position: absolute; width: 65%; height: 42%; border: 1px solid currentColor; border-radius: 50%; transform: rotate(-35deg); opacity: .6; }
+.art-glyph { font-family: var(--serif); font-size: clamp(100px,16vw,210px); font-style: italic; line-height: 1; opacity: .86; transition: transform .5s; }
+.video-card:hover .art-glyph { transform: scale(1.08) rotate(-7deg); }
+.art-label,.placeholder-tag { position: absolute; font-size: 9px; font-weight: 700; letter-spacing: .17em; }
+.art-label { top: 20px; left: 20px; }
+.placeholder-tag { bottom: 20px; left: 20px; padding: 8px 10px; border: 1px solid currentColor; }
+.play-mark { position: absolute; display: grid; width: 54px; height: 54px; border: 1px solid currentColor; border-radius: 50%; place-items: center; font-size: 12px; padding-left: 3px; opacity: 0; transform: translateY(8px); transition: .25s; }
+.video-card:hover .play-mark { opacity: 1; transform: translateY(0); }
+.video-caption { display: flex; align-items: center; justify-content: space-between; padding: 17px 0 4px; }
+.video-caption p { margin: 0 0 7px; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.video-caption h3 { margin: 0; font-size: 20px; letter-spacing: -.04em; text-transform: uppercase; }
+@media(max-width:700px) { .video-art { min-height: 300px; } }

@@ -1,0 +1,5 @@
+.faq-item { border-top: 1px solid var(--line); }
+.faq-item:last-child { border-bottom: 1px solid var(--line); }
+.faq-item button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; border: 0; background: none; text-align: left; font-size: clamp(16px,2vw,21px); font-weight: 700; cursor: pointer; }
+.faq-item button b { color: var(--red); font-size: 24px; font-weight: 400; }
+.faq-item p { max-width: 650px; margin: -4px 40px 24px 0; color: var(--muted); line-height: 1.65; }
